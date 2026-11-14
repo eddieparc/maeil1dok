@@ -19,7 +19,7 @@ defineProps<{ back?: string }>()
 </template>
 
 <style scoped>
-.auth-shell { min-height: 100dvh; background: var(--color-bg-primary); color: var(--color-text-primary); font-family: var(--font-sans); letter-spacing: var(--tracking-body); padding: max(12px, env(safe-area-inset-top, 0px)) var(--screen-gutter) max(24px, env(safe-area-inset-bottom, 0px)); }
+.auth-shell { min-height: 100dvh; background: var(--color-bg-primary); color: var(--color-text-primary); font-family: var(--font-sans); letter-spacing: var(--tracking-body); padding: 12px var(--screen-gutter) max(24px, env(safe-area-inset-bottom, 0px)); }
 .auth-column { max-width: 440px; min-height: calc(100dvh - 64px); margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
 .auth-header { display: flex; align-items: center; gap: 12px; min-height: 52px; }
 .auth-logo { height: 22px; width: auto; object-fit: contain; }

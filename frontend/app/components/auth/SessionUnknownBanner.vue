@@ -72,7 +72,7 @@ async function handleRetry(): Promise<void> {
 <style scoped>
 .session-unknown-banner {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 60;
   display: flex;
   align-items: center;

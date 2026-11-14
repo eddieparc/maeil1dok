@@ -102,7 +102,7 @@ const hasHeaderAction = computed(() => Boolean(slots['header-action']))
 .fixed-area {
   flex-shrink: 0;
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 10;
   background: var(--color-bg-card);
 }

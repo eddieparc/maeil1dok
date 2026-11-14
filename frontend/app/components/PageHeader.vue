@@ -101,7 +101,7 @@ const handleBack = () => {
   min-height: 52px;
   padding: 0 1rem;
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 10;
   background: var(--color-bg-card);
   border-bottom: 1px solid var(--color-border-default);

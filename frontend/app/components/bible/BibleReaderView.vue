@@ -611,7 +611,7 @@ defineExpose({
   padding: 0.25rem 0.5rem;
   background: color-mix(in srgb, var(--color-bg-primary, #f9fafb) 92%, #f3f0ea 8%);
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 100;
   min-height: 44px;
   border-bottom: 1px solid rgba(17, 24, 39, 0.045);

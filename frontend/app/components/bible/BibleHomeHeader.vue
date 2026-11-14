@@ -28,7 +28,7 @@ defineEmits<{
   justify-content: space-between;
   padding: 1rem;
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 10;
 }
 

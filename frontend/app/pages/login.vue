@@ -233,7 +233,6 @@ const handleBack = () => {
   color: var(--color-text-primary);
   font-family: var(--font-sans);
   letter-spacing: var(--tracking-body);
-  padding-top: env(safe-area-inset-top, 0px);
 }
 .login-box {
   width: 100%;

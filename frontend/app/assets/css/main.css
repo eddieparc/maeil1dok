@@ -36,12 +36,31 @@
   box-sizing: border-box;
 }
 
+/* Top safe area. Non-zero only when the page is drawn under the status bar
+   (e.g. iPadOS windowed apps in the app shell, standalone PWA). Inside a
+   SafeAreaView or a normal browser tab it resolves to 0. */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
 body {
   font-family: var(--font-sans);
   letter-spacing: var(--tracking-body);
   color: var(--color-text-primary);
   background: var(--color-bg-primary);
+  padding-top: var(--safe-top);
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Opaque band under the status bar so scrolled content never shows (blurred) behind it. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--safe-top);
+  background: var(--color-bg-primary);
+  z-index: calc(var(--z-overlay) + 1);
+  pointer-events: none;
 }
 
 button {
