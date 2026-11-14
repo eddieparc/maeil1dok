@@ -15,6 +15,8 @@ sentry-sdk==2.54.0
 youtube-transcript-api>=0.6.0
 google-genai>=1.0.0
 celery>=5.3.0
+# kombu>=5.7 imports packaging without declaring it (celery/beat crash otherwise)
+packaging>=23.0
 redis>=5.0.0
 gunicorn>=22.0.0
 whitenoise>=6.6.0
