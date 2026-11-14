@@ -94,6 +94,7 @@
             @switch="handleTabSwitch"
             @close="handleTabClose"
             @add="handleTabAdd"
+            @reorder="handleTabReorder"
           />
         </template>
       </BibleReaderView>
@@ -650,6 +651,7 @@ const {
   handleTabAdd,
   handleTabSwitch,
   handleTabClose,
+  handleTabReorder,
   hydrateTabs,
   persistTabs,
   updateActiveScroll,
@@ -1363,7 +1365,7 @@ watch(() => [readingSettingsStore.settings.showFootnotes, readingSettingsStore.s
   overflow: hidden;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .bible-page {
     padding-inline-start: var(--sidebar-width);
   }

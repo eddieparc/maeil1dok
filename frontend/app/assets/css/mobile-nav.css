@@ -9,7 +9,7 @@ body:has(.bottom-nav-container[data-density="reader"]) {
 }
 
 /* PageLayout owns its scroll padding; only the innermost standalone container reserves tabs. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (hover: none) {
   :where(.container, .content-wrapper, .page-container):not(.page-layout-content):has(.bottom-nav-container):not(:has(:where(.container, .content-wrapper, .page-container) .bottom-nav-container)) {
     padding-bottom: calc(var(--mobile-nav-height) + 12px);
   }
@@ -25,7 +25,7 @@ body:has(.bottom-nav-container[data-density="reader"]) {
 }
 
 /* The legacy reader now shares the desktop sidebar instead of its two-link bar. */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .bible-page:has(.floating-bottom-area) {
     padding-inline-start: var(--sidebar-width);
   }

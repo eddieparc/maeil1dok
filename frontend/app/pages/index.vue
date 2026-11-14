@@ -135,7 +135,7 @@ useHead({
 .landing-skeleton__tile { display: flex; align-items: center; min-height: 56px; padding: 14px; }
 .landing-skeleton__icon, .landing-skeleton__ring, .landing-skeleton__button, .landing-skeleton__dot { background: var(--color-bg-hover); }
 .sanctuary-theme.is-shell-ready .landing-skeleton { animation: none; opacity: 0; visibility: hidden; transition: opacity var(--duration-micro) ease, visibility 0s linear var(--duration-micro); }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .landing-skeleton { left: var(--sidebar-width); }
   .landing-skeleton__inner { box-sizing: content-box; display: grid; grid-template-columns: minmax(0, var(--content-max)) var(--aside-width); gap: 20px 28px; align-content: start; max-width: calc(var(--content-max) + var(--aside-width) + 28px); padding: 36px 40px; }
   .landing-skeleton__header { grid-column: 1 / -1; justify-content: flex-end; }
@@ -173,7 +173,7 @@ const revealShell = (): void => {
   requestAnimationFrame(() => { isShellReady.value = true; });
 };
 onMounted(() => {
-  desktopQuery = window.matchMedia('(min-width: 1024px)');
+  desktopQuery = window.matchMedia('(min-width: 1024px) and (hover: hover)');
   updateDesktop();
   desktopQuery.addEventListener('change', updateDesktop);
   revealShell();
@@ -192,7 +192,7 @@ onUnmounted(() => desktopQuery?.removeEventListener('change', updateDesktop));
 .home-main { display: flex; flex-direction: column; gap: 20px; }
 .home-shortcuts { animation-delay: calc(var(--stagger) * 4); }
 [data-theme="dark"] .logo-img { filter: brightness(0) invert(1); }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .landing-content { padding-left: var(--sidebar-width); }
   .container { box-sizing: content-box; width: auto; max-width: calc(var(--content-max) + var(--aside-width) + 28px); min-height: calc(100vh - 72px); padding: 36px 40px; }
   .home-header { justify-content: flex-end; margin-bottom: 20px; }

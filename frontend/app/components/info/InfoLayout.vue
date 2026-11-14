@@ -62,7 +62,7 @@ watch(() => route.fullPath, async () => {
 [data-theme="dark"] .info-tab[data-active="true"] { background: var(--color-accent-bg); border: 1.5px solid var(--color-accent-primary); color: var(--color-accent-primary); }
 .info-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; -webkit-overflow-scrolling: touch; padding: 8px var(--screen-gutter) calc(var(--mobile-nav-height) + 20px); }
 .info-content { display: flex; flex-direction: column; gap: 20px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .info-tabs { padding-inline: 40px; padding-top: 24px; }
   .info-scroll { padding: 12px 40px 36px; }
 }

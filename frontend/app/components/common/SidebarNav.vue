@@ -219,7 +219,7 @@ const isActive = (path) => route.path === path || (path !== '/' && route.path.st
   color: var(--color-text-tertiary);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .sidebar-nav {
     display: flex;
     flex-direction: column;

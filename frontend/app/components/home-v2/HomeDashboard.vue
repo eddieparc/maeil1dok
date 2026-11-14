@@ -274,7 +274,7 @@ onMounted(() => {
 .record-link:active { transform: scale(.97); }
 .record-link:focus-visible { outline: 3px solid var(--color-accent-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 1px var(--color-accent-primary); }
 .record-message { margin: 0; color: var(--color-text-secondary); font-size: 13px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .stats-grid :deep(.stat-value__number) { font-size: 28px; }
   .stat-heading { flex-wrap: wrap; white-space: normal; }
 }
@@ -293,7 +293,7 @@ onMounted(() => {
 .suggestion-text { margin: 0; color: var(--color-text-primary); font-size: 15px; font-weight: 600; }
 .suggestion-plan { margin: 0; color: var(--color-text-secondary); font-size: 13px; }
 /* H01 reserves recent records and supplementary news for the desktop columns. */
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (hover: none) {
   .recent-card,
   .dashboard-aside :deep(.aside-card),
   .dashboard-aside :deep(.app-button) { display: none; }

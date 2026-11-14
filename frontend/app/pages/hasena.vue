@@ -1002,7 +1002,7 @@ button:active:not(:disabled) {
   transform: scale(0.97);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .completion-dock {
     inset-inline-start: var(--sidebar-width);
     bottom: max(0px, env(safe-area-inset-bottom, 0px));

@@ -119,7 +119,7 @@ const hasHeaderAction = computed(() => Boolean(slots['header-action']))
   padding-bottom: calc(var(--mobile-nav-height) + 12px);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .app-shell {
     padding-left: var(--sidebar-width);
   }

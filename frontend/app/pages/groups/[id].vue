@@ -417,6 +417,6 @@ onUnmounted(() => {
 .error-state h2 { font-size: 18px; color: var(--color-text-primary); }
 .error-state svg { color: var(--color-error); margin: 0 auto; }
 [data-theme="dark"] .accent-badge, [data-theme="dark"] .leader-badge { background: transparent; outline: 1.5px solid var(--color-accent-primary); }
-@media (min-width: 1024px) { .group-cta { left: var(--sidebar-width); bottom: 0; padding-bottom: 24px; } }
+@media (min-width: 1024px) and (hover: hover) { .group-cta { left: var(--sidebar-width); bottom: 0; padding-bottom: 24px; } }
 @media (prefers-reduced-motion: reduce) { .progress-fill { transition: none; } }
 </style>

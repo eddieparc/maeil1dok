@@ -189,7 +189,7 @@ html {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .container-responsive {
     max-width: 1200px;
     padding-left: 2rem;
@@ -222,7 +222,7 @@ html {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .btn {
     @apply px-8 py-4 text-xl;
   }
@@ -235,7 +235,7 @@ html {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .input-field {
     @apply px-6 py-4 text-xl;
   }

@@ -364,7 +364,7 @@ function formatDate(value: string) {
 .continue-card:hover, .feature-card:hover, .recent-record:hover { background: var(--color-bg-hover); }
 .continue-card:active, .feature-card:active, .recent-record:active { transform: scale(.97); }
 .continue-card:focus-visible, .feature-card:focus-visible, .recent-record:focus-visible { outline: 3px solid var(--color-accent-focus-ring); outline-offset: -3px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .bible-home { padding-top: 36px; }
   .home-header { padding-inline: 40px; }
   .home-content { padding: 20px 40px 40px; }

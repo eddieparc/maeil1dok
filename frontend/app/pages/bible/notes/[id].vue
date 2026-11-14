@@ -249,6 +249,6 @@ onBeforeUnmount(() => {
 .bible-back-btn:active:not(:disabled), .bible-header-btn:active:not(:disabled), .note-location:active { transform: scale(.97); }
 .private-toggle:hover .toggle-slider { border-color: var(--color-accent-primary); }
 .private-toggle:active .toggle-slider { filter: brightness(.95); }
-@media (min-width: 1024px) { .note-detail-page { max-width: var(--content-max); } .note-editor { padding-inline: 40px; } }
+@media (min-width: 1024px) and (hover: hover) { .note-detail-page { max-width: var(--content-max); } .note-editor { padding-inline: 40px; } }
 @media (prefers-reduced-motion: reduce) { .bible-back-btn, .bible-header-btn, .note-location, .toggle-slider, .toggle-slider::after { transition: none; } .bible-back-btn:active, .bible-header-btn:active, .note-location:active { transform: none; } }
 </style>

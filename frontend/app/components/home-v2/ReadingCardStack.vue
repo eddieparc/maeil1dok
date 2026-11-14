@@ -76,7 +76,7 @@ const goPrimary = (): void => {
 .sk-line { display: block; margin-bottom: 8px; }
 .sk-line:last-child { margin-bottom: 0; }
 .welcome-copy { padding-block: 8px; }
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .reading-card { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
   .today-reading { flex: 1 1 300px; min-width: 0; }
   .bible-verse { font-size: 26px; }

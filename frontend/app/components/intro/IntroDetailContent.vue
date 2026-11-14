@@ -115,6 +115,6 @@ onBeforeUnmount(() => { request++ })
 .intro-completion-footer { position: fixed; z-index: 9; left: 0; right: 0; bottom: var(--mobile-nav-height); max-width: var(--content-max); margin: 0 auto; padding: 28px var(--screen-gutter) 12px; background: linear-gradient(to bottom, transparent, var(--color-bg-primary) 28px); }
 .intro-completion-footer p { margin: 0 0 8px; text-align: center; font-size: 12px; color: var(--color-text-secondary); }
 .intro-detail-skeleton { display: grid; gap: 20px; }
-@media (min-width: 1024px) { .intro-detail { padding: 28px 36px 132px; } .intro-completion-footer { left: var(--sidebar-width); bottom: 0; padding: 28px 36px 24px; } }
+@media (min-width: 1024px) and (hover: hover) { .intro-detail { padding: 28px 36px 132px; } .intro-completion-footer { left: var(--sidebar-width); bottom: 0; padding: 28px 36px 24px; } }
 @media (prefers-reduced-motion: reduce) { .intro-external:active { transform: none; } }
 </style>

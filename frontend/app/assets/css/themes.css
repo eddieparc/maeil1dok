@@ -140,6 +140,7 @@
   --color-kakao-bg: #FEE500;
   --color-kakao-hover: #FDD835;
   --color-kakao-text: #191600;
+  --color-google-bg: #FFFFFF;
   --color-apple-bg: #1F1A17;
   --color-apple-text: #FFFFFF;
 
@@ -343,6 +344,7 @@
   --color-kakao-bg: #FEE500;
   --color-kakao-hover: #FDD835;
   --color-kakao-text: #000000;
+  --color-google-bg: #FFFFFF;
 
   /* ===== Legacy Aliases (for backward compatibility) ===== */
   --bg-primary: var(--color-bg-primary);

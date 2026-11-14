@@ -2003,7 +2003,7 @@ button.header-plan-name {
   box-shadow: none;
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .bible-reader-view,
   .bible-reader-view.tabs-hidden {
     --reader-tabs-height: 0px;

@@ -163,7 +163,7 @@ const isActive = (path) => route.path === path || (path !== '/' && route.path.st
   box-shadow: 0 0 0 1px var(--color-accent-primary);
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .bottom-nav-container {
     left: var(--sidebar-width);
   }

@@ -79,6 +79,6 @@ const expanded = ref<Record<string, boolean>>({ 'plan-update': true })
 .notice-points li { display: flex; gap: 8px; color: var(--color-text-secondary); font-size: 13px; line-height: 1.5; }
 .notice-points svg { flex-shrink: 0; margin-top: 2px; color: var(--color-accent-primary); }
 .notice-body { margin: 0; font-size: 14px; line-height: 1.75; color: var(--color-text-secondary); }
-@media (min-width: 1024px) { .notice-list { padding-block: 32px 40px; } }
+@media (min-width: 1024px) and (hover: hover) { .notice-list { padding-block: 32px 40px; } }
 @media (prefers-reduced-motion: reduce) { .notice-toggle, .notice-chevron { transition: none; } }
 </style>

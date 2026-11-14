@@ -47,5 +47,5 @@ const features = [
 .notice-subscription ol { margin: 12px 0 0; padding-left: 24px; font-size: 15px; line-height: 1.75; color: var(--color-text-secondary); }
 .notice-subscription li { padding-left: 4px; margin-top: 8px; }
 .notice-subscription li::marker { color: var(--color-accent-primary); font-weight: 700; }
-@media (min-width: 1024px) { .notice-detail { padding-block: 32px 40px; } }
+@media (min-width: 1024px) and (hover: hover) { .notice-detail { padding-block: 32px 40px; } }
 </style>

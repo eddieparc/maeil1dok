@@ -17,6 +17,7 @@ const {
   addTab,
   removeTab,
   activateTab,
+  moveTab,
   updateTabSnapshot,
   setBarVisible,
   parseTabsState,
@@ -52,6 +53,25 @@ test('addTab appends a tab, activates it, and keeps its snapshot', () => {
   assert.equal(state.tabs.length, 2);
   assert.equal(state.activeTabId, second.id);
   assert.notEqual(first.id, second.id);
+});
+
+test('moveTab reorders tabs, clamps the target, and keeps the active tab', () => {
+  const state = createTabsState();
+  const a = addTab(state, snapshot(), 'A');
+  const b = addTab(state, snapshot(), 'B');
+  const c = addTab(state, snapshot(), 'C');
+  const ids = () => state.tabs.map((tab) => tab.id);
+
+  assert.equal(moveTab(state, a.id, 2), true);
+  assert.deepEqual(ids(), [b.id, c.id, a.id]);
+  assert.equal(state.activeTabId, c.id);
+
+  assert.equal(moveTab(state, a.id, -5), true);
+  assert.deepEqual(ids(), [a.id, b.id, c.id]);
+
+  assert.equal(moveTab(state, c.id, 99), false);
+  assert.equal(moveTab(state, 'missing', 0), false);
+  assert.deepEqual(ids(), [a.id, b.id, c.id]);
 });
 
 test('activateTab switches the active tab id', () => {

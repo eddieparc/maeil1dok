@@ -15,7 +15,7 @@ const config = useRuntimeConfig()
 </script>
 
 <style scoped>
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   :global(body:has(.sidebar-nav) .beta-test-mail-notice) {
     margin-inline-start: var(--sidebar-width);
   }

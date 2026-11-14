@@ -98,6 +98,10 @@ export function useBiblePageTabs(options: UseBiblePageTabsOptions) {
     }
   };
 
+  const handleTabReorder = (tabId: string, toIndex: number) => {
+    bibleTabsStore.moveTab(tabId, toIndex);
+  };
+
   // 리더 상태가 바뀌면 활성 탭의 스냅샷·라벨을 갱신한다
   watch(
     [
@@ -123,6 +127,7 @@ export function useBiblePageTabs(options: UseBiblePageTabsOptions) {
     handleTabAdd,
     handleTabSwitch,
     handleTabClose,
+    handleTabReorder,
     hydrateTabs: () => {
       bibleTabsStore.hydrate();
       return bibleTabsStore.activeTab;

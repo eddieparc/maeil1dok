@@ -167,6 +167,6 @@ onBeforeUnmount(() => { request++ })
 .intro-sheet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .intro-toggle:active:not(:disabled), .intro-link:active, .intro-plan-option:active { transform: scale(.97); }
 @media (max-width: 359px) { .intro-controls { flex-wrap: wrap; } .intro-controls :deep(.app-button) { max-width: 100%; } .intro-link { gap: 8px; } .intro-chevron { display: none; } }
-@media (min-width: 1024px) { .intro-list { padding: 28px 36px 40px; } }
+@media (min-width: 1024px) and (hover: hover) { .intro-list { padding: 28px 36px 40px; } }
 @media (prefers-reduced-motion: reduce) { .intro-toggle:active:not(:disabled), .intro-link:active, .intro-plan-option:active { transform: none; } }
 </style>

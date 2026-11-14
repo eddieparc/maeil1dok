@@ -97,7 +97,7 @@ body:has(.tongdok-progress-area) .toast-host {
   --toast-progress-offset: 44px;
 }
 
-@media (max-width: 1023px) {
+@media (max-width: 1023px), (hover: none) {
   body:has(.bottom-nav-container) .toast-host {
     --toast-navigation-offset: var(--mobile-nav-height, calc(var(--tabbar-height) - 24px + max(24px, env(safe-area-inset-bottom, 0px), var(--native-bottom-inset, 0px))));
     /* Navigation height already includes the device/design safe inset. */

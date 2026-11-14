@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import {
   activateTab as activateTabInState,
   addTab as addTabInState,
+  moveTab as moveTabInState,
   parseTabsState,
   removeTab as removeTabInState,
   serializeTabsState,
@@ -84,6 +85,11 @@ export const useBibleTabsStore = defineStore('bibleTabs', {
       const { activated } = removeTabInState(this, tabId);
       persist(this);
       return activated;
+    },
+
+    /** 탭 순서를 바꾼다. toIndex는 옮긴 뒤의 위치. */
+    moveTab(tabId: string, toIndex: number): void {
+      if (moveTabInState(this, tabId, toIndex)) persist(this);
     },
 
     /** 활성 탭을 바꾼다. 대상 탭을 반환(없으면 null). */

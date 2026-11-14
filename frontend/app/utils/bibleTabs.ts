@@ -80,6 +80,20 @@ export const removeTab = (state: BibleTabsState, tabId: string): RemoveTabResult
   return { removed: true, activated };
 };
 
+/**
+ * 탭을 목록의 다른 위치로 옮긴다. toIndex는 옮긴 뒤 탭이 놓일 위치이며 범위를 벗어나면
+ * 양 끝으로 보정한다. 위치가 실제로 바뀌면 true. 활성 탭은 바뀌지 않는다.
+ */
+export const moveTab = (state: BibleTabsState, tabId: string, toIndex: number): boolean => {
+  const from = state.tabs.findIndex((tab) => tab.id === tabId);
+  if (from === -1) return false;
+  const to = Math.max(0, Math.min(state.tabs.length - 1, Math.trunc(toIndex)));
+  if (to === from) return false;
+  const [tab] = state.tabs.splice(from, 1);
+  state.tabs.splice(to, 0, tab!);
+  return true;
+};
+
 /** 탭의 스냅샷과 라벨을 갱신한다. */
 export const updateTabSnapshot = (
   state: BibleTabsState,

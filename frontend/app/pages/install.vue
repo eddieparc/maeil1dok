@@ -31,5 +31,5 @@ useHead({
 
 <style scoped>
 .install-content { padding: 20px var(--screen-gutter) 32px; }
-@media (min-width: 1024px) { .install-content { padding-block: 32px 40px; } }
+@media (min-width: 1024px) and (hover: hover) { .install-content { padding-block: 32px 40px; } }
 </style>

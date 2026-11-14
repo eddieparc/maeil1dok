@@ -50,9 +50,7 @@
           <div v-else class="linked-list">
             <div v-for="provider in PROVIDERS" :key="provider" class="list-card-row setting-row">
               <div class="provider-icon" :class="provider">
-                <MessageCircle v-if="provider === 'kakao'" :size="18" aria-hidden="true" />
-                <Globe v-else-if="provider === 'google'" :size="18" aria-hidden="true" />
-                <Apple v-else :size="18" aria-hidden="true" />
+                <ProviderLogo :provider="provider" :size="provider === 'apple' ? 16 : 18" />
               </div>
               <div class="setting-info">
                 <p class="setting-label">{{ getProviderDisplayName(provider) }}</p>
@@ -226,7 +224,8 @@ import SegmentedControl from '~/components/ui/SegmentedControl.vue'
 import ProfileEditModal from '~/components/profile/ProfileEditModal.vue'
 import ReadingSettingsSheet from '~/components/ReadingSettingsSheet.vue'
 import DataManagementSheet from '~/components/DataManagementSheet.vue'
-import { Apple, CheckCircle, ChevronRight, Globe, Mail, MessageCircle } from '@lucide/vue'
+import { CheckCircle, ChevronRight, Mail } from '@lucide/vue'
+import ProviderLogo from '~/components/auth/ProviderLogo.vue'
 import { useNotificationsStore, type NotificationSettings } from '~/stores/notifications'
 import { useReadingSettingsStore } from '~/stores/readingSettings'
 import { useProfileStore } from '~/stores/profile'
@@ -667,6 +666,7 @@ onUnmounted(() => {
 .linked-list { border-bottom: 1px solid var(--color-border-light); }
 .provider-icon, .row-icon { display: grid; place-items: center; flex-shrink: 0; width: 30px; height: 30px; border-radius: 50%; background: var(--color-bg-tertiary); color: var(--color-text-secondary); }
 .provider-icon.kakao { background: var(--color-kakao-bg); color: var(--color-kakao-text); }
+.provider-icon.google { background: var(--color-google-bg); box-shadow: inset 0 0 0 1px var(--color-border-default); }
 .provider-icon.apple { background: var(--color-text-primary); color: var(--color-bg-card); }
 .connected-badge { flex-shrink: 0; padding: 4px 8px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--color-accent-primary-light); color: var(--color-accent-primary); font-size: 11px; font-weight: 600; }
 .connect-action { display: grid; place-items: center; padding: 0; border: 0; background: transparent; }
@@ -708,7 +708,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .account-actions { animation-delay: 200ms; }
 @keyframes settings-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 [data-theme="dark"] .connected-badge { background: transparent; border: 1.5px solid var(--color-accent-primary); }
-@media (min-width: 1024px) { .account-settings-page { padding: 36px 40px; } }
+@media (min-width: 1024px) and (hover: hover) { .account-settings-page { padding: 36px 40px; } }
 @media (max-width: 360px) { .setting-row { gap: 8px; } .setting-row.highlight { flex-wrap: wrap; } }
 @media (prefers-reduced-motion: reduce) {
   .profile-hero, .settings-group, .account-actions { animation-name: settings-fade; animation-delay: 0ms; }

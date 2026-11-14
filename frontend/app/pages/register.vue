@@ -333,7 +333,7 @@ watch(() => formData.value.nickname, () => {
 }
 
 /* Tablet Large: iPad Pro and larger tablets */
-@media (min-width: 1024px) {
+@media (min-width: 1024px) and (hover: hover) {
   .register-form {
     max-width: 560px;
     padding: 3rem;
