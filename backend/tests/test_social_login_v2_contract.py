@@ -57,6 +57,8 @@ KAKAO_TOKEN_URL = "https://kauth.kakao.com/oauth/token"
 KAKAO_USERINFO_URL = "https://kapi.kakao.com/v2/user/me"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 GOOGLE_USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
+GOOGLE_TOKENINFO_URL = "https://oauth2.googleapis.com/tokeninfo"
+GOOGLE_OWN_TOKEN = {GOOGLE_TOKENINFO_URL: {"aud": "google-client"}}
 APPLE_JWKS_URL = "https://appleid.apple.com/auth/keys"
 APPLE_ISSUER = "https://appleid.apple.com"
 
@@ -491,12 +493,12 @@ class GoogleSocialLoginV2ContractTests(SocialLoginV2ContractTestCase):
         }
 
     def test_native_token_auto_signup_returns_token_pair_and_auth_cookies(self):
-        with mocked_provider_http(get_map={GOOGLE_USERINFO_URL: self.google_userinfo()}) as network:
+        with mocked_provider_http(get_map={**GOOGLE_OWN_TOKEN, GOOGLE_USERINFO_URL: self.google_userinfo()}) as network:
             response = self.post_social_login(
                 {"provider": "google", "access_token": "google-native-token", "auto_signup": True}
             )
 
-        self.assertEqual([call[1] for call in network.calls], [GOOGLE_USERINFO_URL])
+        self.assertEqual([call[1] for call in network.calls], [GOOGLE_TOKENINFO_URL, GOOGLE_USERINFO_URL])
         body = self.assert_token_success_contract(response)
         self.assertEqual(body["user"]["nickname"], "구글독자")
         self.assertEqual(body["user"]["email"], "google-new@example.com")
@@ -507,7 +509,7 @@ class GoogleSocialLoginV2ContractTests(SocialLoginV2ContractTestCase):
             "google", "google-2002", nickname="기존구글독자", email="google-existing@example.com"
         )
 
-        with mocked_provider_http(get_map={GOOGLE_USERINFO_URL: self.google_userinfo()}):
+        with mocked_provider_http(get_map={**GOOGLE_OWN_TOKEN, GOOGLE_USERINFO_URL: self.google_userinfo()}):
             response = self.post_social_login(
                 {"provider": "google", "access_token": "google-native-token", "auto_signup": True}
             )
@@ -537,15 +539,11 @@ class GoogleSocialLoginV2ContractTests(SocialLoginV2ContractTestCase):
         self.assertEqual(body["profile_image"], "https://cdn.google.test/profile.png")
         self.assertFalse(User.objects.filter(username="google_google-2002").exists())
 
-    def test_invalid_access_token_returns_missing_account_error(self):
-        # Google's userinfo endpoint answers 401 with an error document; the view
-        # finds no `sub` and reports this specific message to the shell.
+    def test_invalid_access_token_is_rejected(self):
+        # tokeninfo answers 400 without an `aud`, so the profile is never fetched.
         with mocked_provider_http(
             get_map={
-                GOOGLE_USERINFO_URL: _StubHTTPResponse(
-                    {"error": "invalid_token", "error_description": "Invalid Credentials"},
-                    status_code=401,
-                )
+                GOOGLE_TOKENINFO_URL: _StubHTTPResponse({"error": "invalid_token"}, status_code=400)
             }
         ):
             response = self.post_social_login(
@@ -555,16 +553,35 @@ class GoogleSocialLoginV2ContractTests(SocialLoginV2ContractTestCase):
         self.assert_error_contract(
             response,
             400,
-            "소셜 계정 정보를 확인하지 못했습니다. 소셜 로그인부터 다시 진행해 주세요.",
+            "소셜 계정 인증 정보를 확인하지 못했습니다. 소셜 로그인부터 다시 진행해 주세요.",
         )
-        self.assertEqual(response.json()["error_code"], "provider_identity_missing")
+        self.assertEqual(response.json()["error_code"], "provider_auth_failed")
         self.assertFalse(User.objects.exists())
+
+    def test_token_issued_to_another_client_cannot_log_in_linked_user(self):
+        self.create_linked_user(
+            "google", "google-2002", nickname="기존구글독자", email="google-existing@example.com"
+        )
+
+        with mocked_provider_http(
+            get_map={
+                GOOGLE_TOKENINFO_URL: {"aud": "other-client"},
+                GOOGLE_USERINFO_URL: self.google_userinfo(),
+            }
+        ):
+            response = self.post_social_login(
+                {"provider": "google", "access_token": "other-app-token", "auto_signup": True}
+            )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(response.json()["error_code"], "provider_auth_failed")
+        self.assert_no_auth_cookies(response)
 
     def test_unverified_google_email_is_rejected(self):
         userinfo = self.google_userinfo()
         userinfo["email_verified"] = False
 
-        with mocked_provider_http(get_map={GOOGLE_USERINFO_URL: userinfo}):
+        with mocked_provider_http(get_map={**GOOGLE_OWN_TOKEN, GOOGLE_USERINFO_URL: userinfo}):
             response = self.post_social_login(
                 {"provider": "google", "access_token": "google-native-token", "auto_signup": True}
             )
@@ -581,7 +598,7 @@ class GoogleSocialLoginV2ContractTests(SocialLoginV2ContractTestCase):
         userinfo = self.google_userinfo()
         userinfo.pop("email_verified")
 
-        with mocked_provider_http(get_map={GOOGLE_USERINFO_URL: userinfo}):
+        with mocked_provider_http(get_map={**GOOGLE_OWN_TOKEN, GOOGLE_USERINFO_URL: userinfo}):
             response = self.post_social_login(
                 {"provider": "google", "access_token": "google-native-token", "auto_signup": True}
             )

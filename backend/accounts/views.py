@@ -1948,8 +1948,22 @@ def merge_accounts(request):
 # 헬퍼 함수
 # ========================================
 
+def _require_google_token_audience(access_token):
+    """다른 앱에 발급된 Google access_token으로 로그인하는 것을 막는다."""
+    response = requests.get(
+        'https://oauth2.googleapis.com/tokeninfo',
+        params={'access_token': access_token},
+        timeout=OAUTH_TIMEOUT,
+    )
+    audience = response.json().get('aud')
+    if not settings.GOOGLE_CLIENT_ID or audience != settings.GOOGLE_CLIENT_ID:
+        logger.warning("Google access token의 audience가 일치하지 않습니다.")
+        _raise_oauth_provider_error('Google', 'invalid audience')
+
+
 def get_google_user_info_by_token(access_token):
     """Google access_token으로 사용자 정보 조회"""
+    _require_google_token_audience(access_token)
     response = requests.get(
         'https://www.googleapis.com/oauth2/v3/userinfo',
         headers={'Authorization': f'Bearer {access_token}'},
