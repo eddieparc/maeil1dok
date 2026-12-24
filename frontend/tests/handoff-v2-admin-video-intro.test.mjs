@@ -77,6 +77,7 @@ async function loadPage() {
 }
 
 class Element {
+  getRootNode() { return this.parent?.getRootNode() ?? this; }
   constructor(tag, text = '') { Vue.markRaw(this); this.tag = tag; this.text = text; this.props = {}; this.children = []; this.parent = null; }
   get textContent() { return this.text + this.children.map(child => child.textContent).join(''); }
   matches(selector) {

@@ -115,7 +115,7 @@ jobs:
     # 프로덕션과 동일한 MySQL 8 로 테스트 (레이스컨디션/제약 테스트는 실엔진 필요)
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: maeil1dok_ci
@@ -187,7 +187,7 @@ jobs:
     runs-on: ubuntu-latest
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: maeil1dok_ci
@@ -239,7 +239,7 @@ jobs:
           PLAN_FLOW_FIXTURE_PATH: ${{ runner.temp }}/plan-flow.json
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: mobile/package-lock.json
       - name: Install mobile dependencies
@@ -282,9 +282,9 @@ jobs:
         run: |
           docker compose -f docker-compose.oci.yml config --no-interpolate -q
           docker run --rm -v "$PWD/ops/loki/config.yml:/etc/loki/config.yml:ro" \
-            grafana/loki:3.5.5 -config.file=/etc/loki/config.yml -verify-config=true
+            grafana/loki:3.6.24 -config.file=/etc/loki/config.yml -verify-config=true
           docker run --rm -v "$PWD/ops/alloy/config.alloy:/etc/alloy/config.alloy:ro" \
-            grafana/alloy:v1.10.2 validate /etc/alloy/config.alloy
+            grafana/alloy:v1.23.0 validate /etc/alloy/config.alloy
           docker build -q -t maeil1dok-alert-probe-ci ops/probes
           docker run --rm --entrypoint bash maeil1dok-alert-probe-ci --version
           docker build -q -t maeil1dok-docker-proxy-ci ops/docker-proxy
@@ -302,7 +302,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: mobile/package-lock.json
 
@@ -328,7 +328,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 
@@ -360,7 +360,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
           cache: 'npm'
           cache-dependency-path: frontend/package-lock.json
 

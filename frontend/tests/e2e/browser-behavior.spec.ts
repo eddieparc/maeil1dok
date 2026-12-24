@@ -62,7 +62,7 @@ test('slash shortcut gives focus to the Bible search input', async ({ page }) =>
       options?: boolean | AddEventListenerOptions,
     ) {
       addEventListener.call(this, type, listener, options);
-      if (this === window && type === 'keydown') {
+      if (this === window && type === 'keydown' && (listener as { name?: string } | null)?.name === 'handleGlobalKeydown') {
         document.documentElement.dataset.searchShortcutReady = 'true';
       }
     };
