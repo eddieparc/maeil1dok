@@ -199,7 +199,10 @@ export default defineNuxtConfig({
         : {}),
       '/**': {
         headers: {
-          'cache-control': 'no-store'
+          'cache-control': 'no-store',
+          'x-frame-options': 'SAMEORIGIN',
+          'x-content-type-options': 'nosniff',
+          'referrer-policy': 'strict-origin-when-cross-origin',
         }
       },
       '/': {
