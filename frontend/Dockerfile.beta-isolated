@@ -1,5 +1,5 @@
 # New isolated pair only. Keep Dockerfile.beta as the historical baseline.
-FROM node:20-slim AS build
+FROM node:24-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
@@ -15,7 +15,7 @@ ENV COMMIT_SHA=$COMMIT_SHA \
     NUXT_PUBLIC_SENTRY_ENVIRONMENT=beta
 RUN npm run build && find .output -type f -name '*.map' -delete
 
-FROM node:20-slim
+FROM node:24-slim
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 NITRO_PORT=3000
 COPY --from=build /app/.output ./.output
