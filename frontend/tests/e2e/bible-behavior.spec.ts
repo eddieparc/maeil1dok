@@ -43,7 +43,7 @@ test('Bible search result deep link focuses and scrolls to the matching term', a
       options?: boolean | AddEventListenerOptions,
     ) {
       addEventListener.call(this, type, listener, options);
-      if (this === window && type === 'keydown') {
+      if (this === window && type === 'keydown' && (listener as { name?: string } | null)?.name === 'handleGlobalKeydown') {
         document.documentElement.dataset.searchShortcutReady = 'true';
       }
     };

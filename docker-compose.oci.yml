@@ -76,11 +76,10 @@ x-worker-environment: &worker-environment
 
 services:
   mysql:
-    image: mysql:8.0
+    image: mysql:8.4
     command:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_0900_ai_ci
-      - --default-authentication-plugin=caching_sha2_password
     environment:
       MYSQL_DATABASE: ${DB_NAME:?DB_NAME 필수}
       MYSQL_USER: ${DB_USER:?DB_USER 필수}
@@ -231,7 +230,7 @@ services:
   #   credentials + config.yml 기반(로컬 완전제어). ingress(api.maeil1dok.app → http://web:8000)는
   #   ${OCI_DATA_ROOT}/cloudflared/config.yml, 자격증명 JSON 은 같은 디렉토리(secret, git 미포함, scp 배치).
   cloudflared:
-    image: cloudflare/cloudflared:2025.7.0
+    image: cloudflare/cloudflared:2026.12.2
     command: tunnel --no-autoupdate --metrics 0.0.0.0:2000 --config /etc/cloudflared/config.yml run
     # 마운트된 secret(600, ubuntu 소유)을 읽기 위해 컨테이너 root(=호스트 root)로 실행.
     user: "0:0"
@@ -253,7 +252,7 @@ services:
   # 중앙 로그 저장소. 호스트 포트 없이 격리된 observability 내부망에서만 접근하며,
   # 단일 노드 filesystem TSDB를 30일 보존한다.
   loki:
-    image: grafana/loki:3.5.5
+    image: grafana/loki:3.6.24
     command: -config.file=/etc/loki/config.yml
     volumes:
       - ./ops/loki/config.yml:/etc/loki/config.yml:ro
@@ -291,7 +290,7 @@ services:
 
   # Docker API에서 이 compose project의 로그만 읽어 Loki로 전달한다.
   alloy:
-    image: grafana/alloy:v1.10.2
+    image: grafana/alloy:v1.23.0
     command:
       - run
       - --server.http.listen-addr=0.0.0.0:12345

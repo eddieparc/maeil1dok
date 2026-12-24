@@ -74,8 +74,8 @@ class ObservabilityDeploymentConfigTests(unittest.TestCase):
         loki = loki_path.read_text(encoding="utf-8")
         alloy = alloy_path.read_text(encoding="utf-8")
 
-        self.assertIn("grafana/loki:3.5.5", self.compose)
-        self.assertIn("grafana/alloy:v1.10.2", self.compose)
+        self.assertIn("grafana/loki:3.6.24", self.compose)
+        self.assertIn("grafana/alloy:v1.23.0", self.compose)
         self.assertIn(
             "source: ${OCI_DATA_ROOT:-/mnt/data/maeil1dok}/loki",
             self.compose,

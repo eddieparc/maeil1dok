@@ -46,6 +46,7 @@ async function load(relative) {
   return module.exports.default;
 }
 class Node {
+  getRootNode() { return this.parent?.getRootNode() ?? this; }
   constructor(tag, text = '') { Vue.markRaw(this); this.tag = tag; this.text = text; this.props = {}; this.children = []; this.parent = null; this.style = {}; }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
   get parentElement() { return this.parent; }
