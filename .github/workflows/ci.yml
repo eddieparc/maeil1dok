@@ -448,7 +448,15 @@ jobs:
             sudo install -d -m 0750 -o 10001 -g 10001 /mnt/data/maeil1dok/alloy
             sudo install -d -m 0700 -o 10001 -g 10001 /mnt/data/maeil1dok/alerts
             ./scripts/oci_compose.sh build web celery-worker celery-beat frontend docker-proxy alert-probe
-            ./scripts/oci_compose.sh up -d --wait --wait-timeout 240 web
+            # web 롤아웃은 마이그레이션을 돌리고 redis 를 교체할 수도 있다. 그동안 옛 worker 가
+            # 살아 있으면 구코드로 태스크를 집거나 브로커 연결 오류를 내므로 먼저 세운다.
+            # 리마인더는 30분 안에 따라잡으므로 이 공백으로 유실되지 않는다.
+            CELERY_CONTAINERS="$(./scripts/oci_compose.sh ps -q celery-worker celery-beat)"
+            ./scripts/oci_compose.sh stop celery-worker celery-beat
+            if ! ./scripts/oci_compose.sh up -d --wait --wait-timeout 240 web; then
+              docker start $CELERY_CONTAINERS
+              exit 1
+            fi
             ./scripts/oci_compose.sh up -d web celery-worker celery-beat frontend cloudflared loki docker-proxy alloy alert-probe
           '
 

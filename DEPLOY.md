@@ -42,7 +42,8 @@ maeil1dok 은 `maeil1dok_default` 네트워크만 사용하고, 외부 노출은
    `mobile-ci`, `deployment-config-ci` (변경된 경로만), `plan-flow-ci`(비초안 PR·push·
    수동 실행마다 실제 MySQL 8/Redis API fixture를 만들고 모바일 홈·통독표·리더 테스트에 전달)
 2. `deploy-oci` — backend/frontend 변경 + 게이트 전부 그린일 때:
-   rsync(`.env*` 제외) → `compose build web celery-worker celery-beat frontend` → `up -d` → **터널 경유 라이브 스모크**
+   rsync(`.env*` 제외) → `compose build web celery-worker celery-beat frontend` → celery 정지 →
+   `up -d --wait web`(실패하면 기존 celery 재기동) → `up -d` → **터널 경유 라이브 스모크**
    (`/health/` + `/ready/` + 프론트 200 확인 후 공개 플랜마다 진행률·월 일정·상세·오늘·
    다음 위치 읽기 API를 읽기 전용으로 확인, 실패 시 잡 실패)
 3. 수동 배포: Actions 탭 → CI → **Run workflow** — `workflow_dispatch`도 품질 게이트와
@@ -63,6 +64,7 @@ CI 품질 게이트를 대신하지 않는다.
 ssh -i ~/.ssh/oci_a1_deploy ubuntu@168.107.46.120
 cd /opt/maeil1dok
 ./scripts/oci_compose.sh build web celery-worker celery-beat frontend
+./scripts/oci_compose.sh stop celery-worker celery-beat   # 배포 중 옛 worker의 태스크 소비·브로커 오류 방지
 ./scripts/oci_compose.sh up -d
 curl -fsS https://api.maeil1dok.app/health/
 curl -fsS https://api.maeil1dok.app/ready/
