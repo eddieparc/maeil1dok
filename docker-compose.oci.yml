@@ -100,7 +100,9 @@ services:
     restart: unless-stopped
 
   redis:
-    image: redis:7-alpine
+    # 패치 버전까지 고정한다. VM 의 다른 프로젝트가 redis:7-alpine 을 새로 받으면
+    # 같은 태그를 쓰는 이 redis 도 다음 배포에서 예고 없이 교체된다.
+    image: redis:7.4.12-alpine
     command: redis-server --appendonly yes
     volumes:
       - type: bind

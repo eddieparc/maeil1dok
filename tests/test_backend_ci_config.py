@@ -141,6 +141,20 @@ class BackendCiConfigTest(unittest.TestCase):
             self.workflow.index(frontend_rollout),
         )
 
+    def test_celery_is_stopped_during_web_rollout_and_restored_on_failure(self) -> None:
+        stop = "./scripts/oci_compose.sh stop celery-worker celery-beat"
+        health_gate = "if ! ./scripts/oci_compose.sh up -d --wait --wait-timeout 240 web; then"
+        restore = "docker start $CELERY_CONTAINERS"
+
+        self.assertLess(self.workflow.index(stop), self.workflow.index(health_gate))
+        self.assertLess(self.workflow.index(health_gate), self.workflow.index(restore))
+
+    def test_production_redis_is_not_on_a_tag_other_projects_can_move(self) -> None:
+        compose = (
+            Path(__file__).resolve().parents[1] / "docker-compose.oci.yml"
+        ).read_text(encoding="utf-8")
+        self.assertRegex(compose, r"image: redis:\d+\.\d+\.\d+-alpine\n")
+
     def test_deploy_preserves_other_projects_images(self) -> None:
         self.assertNotIn("docker image prune", self.workflow)
 
